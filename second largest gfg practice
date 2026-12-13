@@ -1,0 +1,23 @@
+class Solution {
+    public int getSecondLargest(int[] arr) {
+
+        int n = arr.length;
+
+        int larg = arr[0];
+        int slarge = -1;
+
+        for(int i = 1; i < n; i++) {
+
+            if(arr[i] > larg) {
+                slarge = larg;
+                larg = arr[i];
+            }
+
+            else if(arr[i] < larg && arr[i] > slarge) {
+                slarge = arr[i];
+            }
+        }
+
+        return slarge;
+    }
+}
